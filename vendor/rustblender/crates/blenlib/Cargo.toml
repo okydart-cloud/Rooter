@@ -1,0 +1,25 @@
+[package]
+name = "rustblender-blenlib"
+description = "Basic library: math and geometry helpers (port of source/blender/blenlib)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lib]
+name = "blenlib"
+
+[dependencies]
+# Whole numbers of any size for exact fractions (MIT or Apache-2.0), in the place of the original's GMP.
+num-bigint = "0.4"
+rayon.workspace = true
+# Exact geometric predicates (MIT or Apache-2.0); the original has the same ones, Shewchuk's.
+robust = "1"
+rustc-hash.workspace = true
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true

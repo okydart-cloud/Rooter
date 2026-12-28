@@ -1,0 +1,35 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/render", "crates/app"]
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+rooter-core = { path = "crates/core" }
+rooter-render = { path = "crates/render" }
+bytemuck = { version = "1", features = ["derive", "min_const_generics"] }
+glam = { version = "0.34", features = ["bytemuck"] }
+rayon = "1.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+png = "0.18"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "hdr"] }
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 8
+strip = "symbols"

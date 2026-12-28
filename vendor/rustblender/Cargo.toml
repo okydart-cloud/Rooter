@@ -1,0 +1,72 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/blenlib",
+    "crates/makesdna",
+    "crates/dna",
+    "crates/curvehandles",
+    "crates/iksolver",
+    "crates/blenloader",
+    "crates/rna",
+    "crates/blenkernel",
+    "crates/bmesh",
+    "crates/modifiers",
+]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+license = "GPL-3.0-or-later"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+# Never crash on input: no unwrap/expect/panics/indexing outside tests (see clippy.toml).
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+dbg_macro = "warn"
+too_many_arguments = "allow"
+
+[workspace.dependencies]
+# Our crates are named after the module of the original they port.
+blenlib = { package = "rustblender-blenlib", path = "crates/blenlib" }
+makesdna = { package = "rustblender-makesdna", path = "crates/makesdna" }
+dna = { package = "rustblender-dna", path = "crates/dna" }
+curvehandles = { package = "rustblender-curvehandles", path = "crates/curvehandles" }
+blenloader = { package = "rustblender-blenloader", path = "crates/blenloader" }
+rna = { package = "rustblender-rna", path = "crates/rna" }
+blenkernel = { package = "rustblender-blenkernel", path = "crates/blenkernel" }
+iksolver = { package = "rustblender-iksolver", path = "crates/iksolver" }
+bmesh = { package = "rustblender-bmesh", path = "crates/bmesh" }
+modifiers = { package = "rustblender-modifiers", path = "crates/modifiers" }
+bytemuck = { version = "1", features = ["derive", "min_const_generics", "extern_crate_alloc"] }
+rayon = "1.12"
+rustc-hash = "2"
+flate2 = "1"
+zstd = { version = "0.13", default-features = false }
+log = "0.4"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 16
+debug = false
+
+# Benchmarks and timing against the original use this.
+[profile.bench-release]
+inherits = "release"
+lto = "fat"
+codegen-units = 1

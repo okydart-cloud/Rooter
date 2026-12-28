@@ -1,0 +1,26 @@
+[package]
+name = "rooter-core"
+description = "Scene, commands, mesh editing, undo and files. No window, no GPU."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+blenlib = { package = "rustblender-blenlib", path = "../../vendor/rustblender/crates/blenlib" }
+blenkernel = { package = "rustblender-blenkernel", path = "../../vendor/rustblender/crates/blenkernel" }
+blenloader = { package = "rustblender-blenloader", path = "../../vendor/rustblender/crates/blenloader" }
+dna = { package = "rustblender-dna", path = "../../vendor/rustblender/crates/dna" }
+bmesh = { package = "rustblender-bmesh", path = "../../vendor/rustblender/crates/bmesh" }
+modifiers = { package = "rustblender-modifiers", path = "../../vendor/rustblender/crates/modifiers" }
+bytemuck.workspace = true
+glam.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars = "1"
+zstd = { version = "0.13", default-features = false }
+gltf = { version = "1.4", default-features = false, features = ["utils", "names"] }
+image.workspace = true
+png.workspace = true

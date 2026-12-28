@@ -1,0 +1,21 @@
+[package]
+name = "rooter-render"
+description = "Draws a scene with wgpu, into a texture: for the window and for the pictures agents ask for."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+rooter-core.workspace = true
+bytemuck.workspace = true
+glam.workspace = true
+png.workspace = true
+rayon.workspace = true
+# The version egui-wgpu uses; the two must match.
+wgpu = { version = "30.0", default-features = false, features = ["std", "parking_lot", "wgsl", "vulkan", "dx12"] }
+pollster = "0.4"
+
+[dev-dependencies]
+serde_json.workspace = true

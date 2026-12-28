@@ -1,0 +1,101 @@
+RustBlender (working name)
+Copyright (C) 2026 RustBlender authors
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version. See LICENSE.
+
+Much of this program is ported from the source code of Blender (https://www.blender.org),
+Copyright (C) Blender Authors and NaN Holding BV, licensed GPL-2.0-or-later. Each ported file
+keeps the original copyright lines and licence identifier and names the file it was ported from.
+"Blender" is a trademark of the Blender Foundation; this program is not made or endorsed by it.
+
+Licences in this repository (texts in LICENSES/):
+- GPL-3.0-or-later: the program as a whole and our own files.
+- GPL-2.0-or-later: files ported from Blender's source.
+- Apache-2.0, MIT: kept for parts that come under them later (e.g. code ported from Cycles,
+  Apache-2.0) and for Rust crates the program links (their own licence files ship with them).
+- BSD-3-Clause: libzstd and code ported from OpenEXR (both below); the hashes of the noise
+  textures (crates/blenlib/src/noise.rs), which Blender has from Open Shading Language, Copyright
+  (c) 2009-2010 Sony Pictures Imageworks Inc., et al. (text in BSD-3-Clause-Imageworks.txt); and
+  the easing curves (crates/blenlib/src/easing.rs), Copyright (c) 2001 Robert Penner (text in
+  BSD-3-Clause-Penner.txt).
+- MPL-2.0: the inverse of a 4x4 matrix (crates/blenlib/src/eigen_inverse.rs) and singular value
+  decompositions (crates/blenlib/src/eigen_svd.rs), written after Eigen's (https://eigen.tuxfamily.org),
+  the library Blender calls for them, so that results are the same.
+- BSD-2-Clause: the newer kd-tree (crates/blenlib/src/kdtree_new.rs), which Blender has after
+  nanoflann and FLANN, Copyright (c) 2008-2009 Marius Muja, David G. Lowe, Copyright (c) 2011-2026
+  Jose Luis Blanco-Claraco.
+- BSD-2-Clause, CC0-1.0: parts of the 3D view's drawing (below).
+- OFL-1.1, Bitstream-Vera, Arev-Fonts: the fonts; Zlib, FTL: drawing icons and glyphs (both below).
+
+The program is written in Rust; none of Blender's C or C++ is compiled or linked into it. Other C
+code comes in only where nothing in Rust does the job as well, and is named here with the reason:
+- libzstd, the Zstandard library (https://github.com/facebook/zstd), Copyright (c) Meta Platforms,
+  Inc. and affiliates. It is offered under BSD-3-Clause or GPL-2.0; we use it under BSD-3-Clause.
+  It is built in by the Rust crates zstd, zstd-safe and zstd-sys (BSD-3-Clause). Why: Blender
+  compresses .blend files with it, and the same library gives files with the same bytes as
+  Blender's, at its speed.
+
+The app icon (assets/app-icon/) is made from:
+- the Blender logo's shape, from Blender's sources (release/freedesktop/icons/scalable/apps/
+  blender.svg), recoloured; the Blender logo is a trademark of the Blender Foundation;
+- the "R" of the Rust logo (rust-lang/rust-artwork, logo/rust-logo.svg), by the Rust project,
+  under the Creative Commons Attribution licence (CC-BY); Rust and the Rust logo are trademarks
+  of the Rust Foundation.
+Both foundations' trademark policies apply to the icon; check them before it ships in a release.
+
+From Blender's sources (GPL-2.0-or-later, Blender Authors), as data:
+- assets/startup.blend: the default start-up file (release/datafiles/startup.blend) as Blender 5.3.1
+  opens it and saves it again;
+- crates/editors/src/interface/theme_default.rs: the default theme
+  (release/datafiles/userdef/userdef_default_theme.c), turned into Rust by a script.
+
+The drawing of the 3D view (crates/gpu, crates/draw) also contains:
+- The matcaps in assets/datafiles/studiolights/matcap/, from Blender's release/datafiles:
+  contributed by the Blender community, CC0-1.0 or public domain (license.txt beside them).
+- The studio lights in assets/datafiles/studiolights/studio/ (text files with the settings of four
+  lights), from Blender's release/datafiles, GPL-2.0-or-later as Blender.
+- SMAA, enhanced subpixel morphological anti-aliasing (the shader library and its two tables,
+  through Blender's copies): Copyright (c) 2013 Jorge Jimenez, Jose I. Echevarria, Belen Masia,
+  Fernando Navarro, Diego Gutierrez. MIT.
+- Reading OpenEXR files with DWA compression (crates/draw/src/until_imbuf/openexr.rs), ported from
+  OpenEXR: Copyright (c) Contributors to the OpenEXR Project. BSD-3-Clause
+  (LICENSES/BSD-3-Clause-OpenEXR.txt).
+- The 3x3 median filter of the depth of field shader: Copyright 2006 Morgan McGuire and Williams
+  College, all rights reserved. BSD-2-Clause.
+
+Text, icons and the interface's scripts (crates/blenfont, crates/editors, assets/):
+- The fonts in assets/fonts/, the files Blender ships (release/datafiles/fonts), unchanged:
+  - Inter: Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter). OFL-1.1.
+  - Noto Sans, Noto Sans CJK, Noto Sans Math, Noto Sans Symbols and Noto Emoji: Copyright 2018 The
+    Noto Project Authors (https://github.com/googlei18n/noto-fonts). OFL-1.1.
+  - DejaVu Sans Mono: Copyright (c) 2003 Bitstream, Inc. (Bitstream Vera glyphs; Bitstream-Vera.txt)
+    and Copyright (c) 2006 Tavmjong Bah (Arev glyphs; Arev-Fonts.txt); DejaVu's changes are in the
+    public domain. "Bitstream Vera" is a trademark of Bitstream, Inc.
+- The icons in assets/icons/, from Blender's release/datafiles/icons_svg, GPL-2.0-or-later, Blender
+  Authors. blender.svg and blender_logo_large.svg there are not Blender's logo but drawings of our
+  own (GPL-3.0-or-later), because the logo is a trademark.
+- The tools' icons in assets/icons_geometry/, from Blender's release/datafiles/icons, unchanged,
+  GPL-2.0-or-later, Blender Authors.
+- The scripts in assets/scripts/startup/bl_ui/ and assets/scripts/modules/, from Blender's
+  scripts/startup/bl_ui and scripts/modules, unchanged but for line ends, GPL-2.0-or-later, Blender
+  Authors.
+- The names and descriptions of operators in crates/bpy/data/operators.txt, as Blender 5.3.1 prints
+  them (tools/dump_operators.py), GPL-2.0-or-later, Blender Authors.
+- Reading and drawing SVG files (crates/blenfont/src/svg*.rs), an altered version of NanoSVG:
+  Copyright (c) 2013-14 Mikko Mononen memon@inside.org. Zlib. It is based on the SVG example of
+  Anti-Grain Geometry 2.4 by Maxim Shemanarev and on stb_truetype by Sean Barrett.
+- Turning outlines into pixels (crates/blenfont/src/raster.rs) follows FreeType: Portions of this
+  software are copyright (c) 1996-2002, 2006 The FreeType Project (www.freetype.org). All rights
+  reserved. FTL.
+- The widths of characters (crates/blenfont/src/unicode.rs): Markus Kuhn's wcwidth, 2007-05-26.
+  "Permission to use, copy, modify, and distribute this software for any purpose and without fee is
+  hereby granted. The author disclaims all warranties with regard to this software."
+- Rust crates linked for it: skrifa, read-fonts and font-types (MIT or Apache-2.0: glyph outlines,
+  variable fonts and FreeType's automatic hinting, ported to Rust by the authors of Fontations),
+  wuff (MIT: WOFF2 files), brotli-decompressor and alloc-no-stdlib (BSD-3-Clause), roxmltree (MIT or
+  Apache-2.0: XML).
+
+Other Blender assets (splash screens, HDRIs, brushes) are not included yet. When one is added, its
+licence is recorded here and in LICENSES/.
